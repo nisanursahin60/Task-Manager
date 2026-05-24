@@ -229,11 +229,108 @@ public class ManagerPageController {
 
         Region sp = new Region();
         HBox.setHgrow(sp, Priority.ALWAYS);
-        baslikSatiri.getChildren().addAll(okIkonu, baslikLabel, sp);
+
+        LocalDate bugun = LocalDate.now();
+        int toplamKisi = gorev.getAssignedEmployees() != null ? gorev.getAssignedEmployees().size() : 0;
+        int teslimEdenSayisi = 0;
+        if (gorev.getAssignedEmployees() != null) {
+            for (String u : gorev.getAssignedEmployees()) {
+                if (gorev.isCompletedBy(u)) teslimEdenSayisi++;
+            }
+        }
+        boolean suresiGecti = gorev.getDeadline() != null && gorev.getDeadline().isBefore(bugun);
+        boolean hepsiTeslimEtti = toplamKisi > 0 && teslimEdenSayisi == toplamKisi;
+
+        String badgeRenkBg, badgeRenkText;
+        if (hepsiTeslimEtti) {
+            badgeRenkBg = "#dcfce7"; badgeRenkText = "#15803d";
+        } else if (suresiGecti) {
+            badgeRenkBg = "#fee2e2"; badgeRenkText = "#b91c1c";
+        } else {
+            badgeRenkBg = "#dbeafe"; badgeRenkText = "#1d4ed8";
+        }
+
+        Label statusBadge = new Label("👥 " + teslimEdenSayisi + "/" + toplamKisi + " teslim etti");
+        statusBadge.setStyle(
+                "-fx-background-color: " + badgeRenkBg + ";" +
+                        "-fx-text-fill: " + badgeRenkText + ";" +
+                        "-fx-font-size: 10px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-background-radius: 6;" +
+                        "-fx-padding: 3 8;" +
+                        "-fx-cursor: hand;"
+        );
+
+        statusBadge.setOnMouseClicked(e -> {
+            e.consume();
+
+            javafx.stage.Popup popup = new javafx.stage.Popup();
+            popup.setAutoHide(true);
+
+            VBox liste = new VBox(6);
+            liste.setMinWidth(200);
+            liste.setStyle(
+                    "-fx-background-color: white;" +
+                            "-fx-padding: 12;" +
+                            "-fx-background-radius: 10;" +
+                            "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 16, 0, 0, 4);" +
+                            "-fx-border-color: #e2e8f0;" +
+                            "-fx-border-radius: 10;" +
+                            "-fx-border-width: 1;"
+            );
+
+            Label baslikPopup = new Label("Teslim Durumu");
+            baslikPopup.setStyle("-fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #1f2d3d;");
+
+            Separator sep = new Separator();
+            sep.setStyle("-fx-opacity: 0.3;");
+
+            liste.getChildren().addAll(baslikPopup, sep);
+
+            if (gorev.getAssignedEmployees() != null) {
+                for (String username : gorev.getAssignedEmployees()) {
+                    boolean teslimEtti = gorev.isCompletedBy(username);
+
+                    String gosterilecekIsim = userService.getAllEmployees()
+                            .stream()
+                            .filter(u -> u.getUsername().equals(username))
+                            .map(u -> u.getFullName())
+                            .findFirst()
+                            .orElse(username);
+
+                    HBox satir = new HBox(8);
+                    satir.setAlignment(Pos.CENTER_LEFT);
+
+                    Label ikonLabel = new Label(teslimEtti ? "✓" : "✕");
+                    ikonLabel.setStyle(
+                            "-fx-font-weight: bold;" +
+                                    "-fx-font-size: 12px;" +
+                                    "-fx-text-fill: " + (teslimEtti ? "#15803d" : "#b91c1c") + ";"
+                    );
+
+                    Label isimLabel = new Label(gosterilecekIsim);
+                    isimLabel.setStyle(
+                            "-fx-font-size: 12px;" +
+                                    "-fx-text-fill: " + (teslimEtti ? "#15803d" : "#b91c1c") + ";" +
+                                    (teslimEtti ? "" : "-fx-font-weight: bold;")
+                    );
+
+                    satir.getChildren().addAll(ikonLabel, isimLabel);
+                    liste.getChildren().add(satir);
+                }
+            }
+
+            popup.getContent().add(liste);
+            javafx.geometry.Bounds bounds = statusBadge.localToScreen(statusBadge.getBoundsInLocal());
+            if (bounds != null) {
+                popup.show(statusBadge, bounds.getMinX(), bounds.getMaxY() + 6);
+            } else {
+                popup.show(statusBadge.getScene().getWindow());
+            }
+        });
 
         boolean isNewTask = false;
         if (gorev.getCreatedAt() != null) {
-
             isNewTask = gorev.getCreatedAt().isAfter(LocalDateTime.now().minusHours(24));
         }
 
@@ -249,9 +346,10 @@ public class ManagerPageController {
                 gorevDuzenlePaneliAc(gorev);
             });
 
-            baslikSatiri.getChildren().add(kalemBtn);
+            baslikSatiri.getChildren().addAll(okIkonu, baslikLabel, sp, statusBadge, kalemBtn);
+        } else {
+            baslikSatiri.getChildren().addAll(okIkonu, baslikLabel, sp, statusBadge);
         }
-
 
         HBox altBilgi = new HBox();
         altBilgi.setAlignment(Pos.CENTER_LEFT);
