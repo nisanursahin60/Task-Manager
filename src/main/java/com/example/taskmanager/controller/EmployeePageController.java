@@ -189,6 +189,39 @@ public class EmployeePageController {
         kartlariEkranListeden(tamamlananlar, false);
     }
 
+    @FXML
+    void teslimEdilmeyenGorevler() {
+        viewHistory.push("Teslim Edilmeyenler");
+
+        if (panelBaslik != null) {
+            panelBaslik.setText("Teslim Edilmeyenler");
+        }
+        if (panelAciklamasi != null) {
+            panelAciklamasi.setText("Son tarihi geçmiş ve henüz tamamlanmamış görevler görüntülenmektedir.");
+        }
+
+        LocalDate bugun = LocalDate.now();
+        List<TaskNode> teslimEdilmeyenler = new ArrayList<>();
+
+        for (TaskNode task : TaskService.getAllTasks()) {
+            if (task.getAssignedEmployees() != null
+                    && task.getAssignedEmployees().contains(currentUser.getUsername())
+                    && !task.isCompletedBy(currentUser.getUsername())
+                    && task.getDeadline() != null
+                    && task.getDeadline().isBefore(bugun)) {
+                teslimEdilmeyenler.add(task);
+            }
+        }
+
+        teslimEdilmeyenler.sort((a, b) -> {
+            if (a.getDeadline() == null) return 1;
+            if (b.getDeadline() == null) return -1;
+            return a.getDeadline().compareTo(b.getDeadline());
+        });
+
+        kartlariEkranListeden(teslimEdilmeyenler, true);
+    }
+
     /** HASH MAP - önemli görevlerin renklerini aramak için */
     private void kartlariEkranListeden(List<TaskNode> liste, boolean urgencyBadge) {
         gorevKartAlani.getChildren().clear();
