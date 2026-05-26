@@ -6,7 +6,6 @@ import com.example.taskmanager.service.TaskService;
 import com.example.taskmanager.service.UserService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -16,7 +15,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.LinkedList;
@@ -100,7 +98,6 @@ public class ManagerPageController {
             aramaAlani.setManaged(!gorevModu);
         }
     }
-
 
     @FXML
     private void tumCalisanlariGoster() {
@@ -190,6 +187,7 @@ public class ManagerPageController {
             gorevSutunAlani.getChildren().add(sutun);
         }
 
+        /** PRIORITY QUEUE - görev kuyruğu kopyalanır, en yakın görevden başlayarak dizmek için kullanılır */
         PriorityQueue<TaskNode> tasks = new PriorityQueue<>(TaskService.getPriorityQueue());
         int sayac = 0;
         while (!tasks.isEmpty()) {
@@ -199,6 +197,7 @@ public class ManagerPageController {
         }
     }
 
+    //görevleri ve durumlarını göstermek için kart tasarımı
     private VBox kartTasarimiOlustur(TaskNode gorev) {
         VBox kart = new VBox();
         kart.getStyleClass().add("task-card");
@@ -424,7 +423,7 @@ public class ManagerPageController {
             stage.setScene(new Scene(root));
             stage.show();
 
-            stage.setOnHidden(e -> atananGorevleriGoster()); // Kapanınca listeyi yenile
+            stage.setOnHidden(e -> atananGorevleriGoster()); //kapanınca listeyi yenile
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -464,7 +463,7 @@ public class ManagerPageController {
             stage.setTitle("Yeni Görev Ekle");
             stage.setScene(new Scene(root));
 
-            // ÇOK ÖNEMLİ EKLENTİ: Sen görev ekleyip pencereyi kapattığında ekran anında yenilensin!
+            // görev ekleyip pencereyi kapatınca ekran anında yenilenir
             stage.setOnHidden(e -> atananGorevleriGoster());
 
             stage.show();
@@ -502,6 +501,7 @@ public class ManagerPageController {
         }
     }
 
+    //sorulan soruyu gösterecek kutunun tasarımı
     private VBox soruKutusuOlustur(TaskService.TaskMessage msg) {
         VBox kutu = new VBox(10);
         kutu.getStyleClass().add("task-card");

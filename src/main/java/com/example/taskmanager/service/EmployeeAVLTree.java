@@ -1,13 +1,13 @@
 package com.example.taskmanager.service;
 
 import com.example.taskmanager.model.User;
-
 import java.text.Collator;
 import java.util.LinkedList;
 import java.util.Locale;
 
-public class EmployeeAVLTree {
 
+/** AVL TREE - zaman karmaşıklığını azaltmak adına çalışanlar ikili arama ağacında tutulur */
+public class EmployeeAVLTree {
     private static class Node {
         String key;
         User user;
@@ -39,7 +39,7 @@ public class EmployeeAVLTree {
         String fullName = normalize(user.getFullName());
         String username = normalize(user.getUsername());
 
-        // Aynı isimli iki kişi varsa username ile ayırt edilsin diye key'e ekliyoruz
+        //aynı isimli iki kişi varsa username ile ayırt edilsin diye key'e eklenir
         return fullName + " | " + username;
     }
 

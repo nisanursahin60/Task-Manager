@@ -24,6 +24,8 @@ public class TaskService {
     private static final String MESSAGES_FILE_PATH = "src/main/resources/com/example/taskmanager/messages.json";
 
     private static List<TaskNode> allTasks = new ArrayList<>();
+
+    /** PRIORITY QUEUE - json'dan okunan veriler doldurulur, arkada önceliğe göre dizilir */
     private static PriorityQueue<TaskNode> priorityQueue = new PriorityQueue<>();
     private static List<TaskMessage> messages = new ArrayList<>();
 
@@ -158,7 +160,8 @@ public class TaskService {
         saveToJson();
     }
 
-    public static boolean hasUnseenNewTasksForEmployee(String username) { //sonn 3 gün içinde eklenmiş ve henüz görülmemiş görevleri sayar
+    //son 3 gün içinde eklenmiş ve henüz görülmemiş görevleri sayar
+    public static boolean hasUnseenNewTasksForEmployee(String username) {
         LocalDateTime sinir = LocalDateTime.now().minusDays(3);
         for (TaskNode task : allTasks) {
             if (task.getAssignedEmployees() != null
@@ -173,7 +176,8 @@ public class TaskService {
         return false;
     }
 
-    public static List<TaskNode> getNewTasksForEmployee(String username) { //bu görevlerin ne olduğunu alır
+    //bu görevlerin ne olduğunu alır
+    public static List<TaskNode> getNewTasksForEmployee(String username) {
         LocalDateTime sinir = LocalDateTime.now().minusDays(3);
         List<TaskNode> result = new ArrayList<>();
 
@@ -197,7 +201,8 @@ public class TaskService {
         return result;
     }
 
-    public static void markTasksAsSeenByEmployee(List<TaskNode> tasks, String username) { //o listedeki tüm görevleri o çalışan için görüldü yapar
+    //o listedeki tüm görevleri o çalışan için görüldü yapar
+    public static void markTasksAsSeenByEmployee(List<TaskNode> tasks, String username) {
         boolean changed = false;
         for (TaskNode task : tasks) {
             if (!task.isSeenBy(username)) {
@@ -208,7 +213,8 @@ public class TaskService {
         if (changed) saveToJson();
     }
 
-    public static PriorityQueue<TaskNode> getTasksForEmployee(String username) { //o kullanıcıya ait görevleri getirir
+    //o kullanıcıya ait görevleri getirir
+    public static PriorityQueue<TaskNode> getTasksForEmployee(String username) {
         PriorityQueue<TaskNode> employeeTasks = new PriorityQueue<>();
         for (TaskNode task : allTasks) {
             if (task.getAssignedEmployees() != null
@@ -220,7 +226,8 @@ public class TaskService {
         return employeeTasks;
     }
 
-    public static List<TaskNode> getTasksForEmployeeByCreatedAt(String username) { //görevin oluşturulduğu zamanı alır
+    //görevlerin oluşturulduğu zamana göre sıralama yapıp sıralı listeyi döndürür
+    public static List<TaskNode> getTasksForEmployeeByCreatedAt(String username) {
         List<TaskNode> result = new ArrayList<>();
         for (TaskNode task : allTasks) {
             if (task.getAssignedEmployees() != null
@@ -271,7 +278,6 @@ public class TaskService {
 
     public static PriorityQueue<TaskNode> getPriorityQueue() { return priorityQueue; }
     public static List<TaskNode> getAllTasks() { return new ArrayList<>(allTasks); }
-
 
     public static class TaskMessage {
         public String sender;
@@ -328,7 +334,7 @@ public class TaskService {
     public static void markTasksAsUnseenForEmployees(String taskId) {
         for (TaskNode task : allTasks) {
             if (task.getId() != null && task.getId().equals(taskId)) {
-                task.getSeenBy().clear(); // Herkes için "yeni" durumuna getir
+                task.getSeenBy().clear(); // güncellenmiş görevi herkes için "yeni" durumuna getir
                 saveToJson();
                 return;
             }

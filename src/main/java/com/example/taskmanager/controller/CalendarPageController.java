@@ -7,15 +7,13 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
-import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.Separator;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Text; // YENİ: Taşmayı önlemek için ekledik
+import javafx.scene.text.Text;
 import javafx.scene.shape.Arc;
-
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
@@ -29,7 +27,6 @@ public class CalendarPageController {
 
     @FXML private Label monthYearLabel;
     @FXML private GridPane calendarGrid;
-
     @FXML private Label totalTasksLabel;
     @FXML private Label completedTasksLabel;
     @FXML private Arc overallProgressArc;

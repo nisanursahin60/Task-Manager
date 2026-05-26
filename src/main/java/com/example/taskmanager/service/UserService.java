@@ -1,7 +1,6 @@
 package com.example.taskmanager.service;
 
 import com.example.taskmanager.model.User;
-
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -14,12 +13,11 @@ public class UserService {
 
     private static UserService instance;
 
-    /** STACK - oturum açan kullanıcıları takip eder */
+    /** STACK - oturum açan kullanıcıları takip eder, son giriş yapan en üstte tutulmuş olunur */
     private final java.util.Stack<User> sessionStack = new java.util.Stack<>();
 
     /** LINKED LIST - kullanıcılar bağlı listede tutulur */
     private final java.util.LinkedList<User> userList = new java.util.LinkedList<>();
-
     private EmployeeAVLTree employeeAVLTree = new EmployeeAVLTree();
 
     private UserService() {
@@ -62,6 +60,7 @@ public class UserService {
         }
     }
 
+    //sistem açıldığında tüm çalışanları AVL tree'ye yerleştirir
     private void buildEmployeeAVLTree() {
         employeeAVLTree = new EmployeeAVLTree();
 
@@ -76,7 +75,8 @@ public class UserService {
         return employeeAVLTree.search(keyword, departmentFilter);
     }
 
-    private List<User> parseUsersFromJson(String json) { //json'dan kullanıcıları alır
+    //json'dan kullanıcıları alır
+    private List<User> parseUsersFromJson(String json) {
         List<User> result = new ArrayList<>();
         int arrayStart = json.indexOf('[');
         int arrayEnd = json.lastIndexOf(']');
@@ -168,6 +168,7 @@ public class UserService {
         return "";
     }
 
+    // giriş yaparken kullanıcı doğrulama sağlayan metot
     public Optional<User> login(String username, String password) {
         for (User user : userList) {
             if (user.getUsername().equals(username) && user.getPassword().equals(password)) {

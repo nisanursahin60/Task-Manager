@@ -4,11 +4,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID; // YENİ: ID için gerekli
+import java.util.UUID;
 
 public class TaskNode implements Comparable<TaskNode> {
-
-    // YENİ: Benzersiz kimlik
     private String id;
     private String title;
     private List<String> steps;
@@ -19,13 +17,12 @@ public class TaskNode implements Comparable<TaskNode> {
     private boolean starred = false;
     private List<String> attachedFiles;
     private LocalDateTime createdAt;
-
     private List<String> completedEmployees = new ArrayList<>();
     private List<String> seenBy = new ArrayList<>();
 
     public TaskNode(String title, List<String> steps, List<String> assignedEmployees,
                     LocalDate deadline, String managerName, String description, List<String> attachedFiles) {
-        // YENİ: Her yeni nesne oluşturulduğunda benzersiz bir ID ata
+        // her yeni nesne oluşturulduğunda benzersiz bir ID atar
         this.id = UUID.randomUUID().toString();
         this.title = title;
         this.steps = steps;
@@ -51,6 +48,7 @@ public class TaskNode implements Comparable<TaskNode> {
         if (this.deadline == null || other.deadline == null) return 0;
         return this.deadline.compareTo(other.deadline);
     }
+
     public String getId()                           { return id; }
     public void setId(String id)                    { this.id = id; }
     public String getTitle()                        { return title; }
@@ -73,10 +71,7 @@ public class TaskNode implements Comparable<TaskNode> {
         return completedEmployees != null && completedEmployees.contains(username);
     }
 
-    public boolean isSeenBy(String username) {
-        return seenBy != null && seenBy.contains(username);
-    }
-
+    public boolean isSeenBy(String username) { return seenBy != null && seenBy.contains(username);}
     public void setTitle(String title)              { this.title = title; }
     public void setDescription(String description)  { this.description = description; }
     public void setStarred(boolean starred)         { this.starred = starred; }
@@ -84,13 +79,7 @@ public class TaskNode implements Comparable<TaskNode> {
     public void setDeadline(LocalDate deadline)     { this.deadline = deadline; }
     public void setAttachedFiles(List<String> attachedFiles) { this.attachedFiles = attachedFiles; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
-    public void setCompletedEmployees(List<String> completedEmployees) {
-        this.completedEmployees = completedEmployees;
-    }
-    public void setSeenBy(List<String> seenBy) {
-        this.seenBy = seenBy != null ? seenBy : new ArrayList<>();
-    }
-    public void setAssignedEmployees(List<String> assignedEmployees) {
-        this.assignedEmployees = assignedEmployees;
-    }
+    public void setCompletedEmployees(List<String> completedEmployees) { this.completedEmployees = completedEmployees;}
+    public void setSeenBy(List<String> seenBy) {this.seenBy = seenBy != null ? seenBy : new ArrayList<>();}
+    public void setAssignedEmployees(List<String> assignedEmployees) {this.assignedEmployees = assignedEmployees;}
 }

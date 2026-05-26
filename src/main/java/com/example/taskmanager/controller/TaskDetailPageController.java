@@ -34,7 +34,7 @@ public class TaskDetailPageController {
         if (task.getDescription() != null && !task.getDescription().isEmpty()) {
             taskDescriptionLabel.setText(task.getDescription());
         } else {
-            taskDescriptionLabel.setText("Bu görev için yönetici tarafından herhangi bir detaylı açıklama eklenmemiştir.");
+            taskDescriptionLabel.setText("Bu görev için yönetici tarafından herhangi bir açıklama eklenmemiştir.");
         }
 
         if (filesContainer.getChildren().size() > 1) {
@@ -42,39 +42,37 @@ public class TaskDetailPageController {
         }
 
         if (task.getAttachedFiles() != null && !task.getAttachedFiles().isEmpty()) {
-            // Dosyalar varsa her biri için bir kutucuk oluşturur
+            //dosyalar varsa her biri için bir kutucuk oluşturur
             for (String filePath : task.getAttachedFiles()) {
 
-                // YENİ: Dosya yolundan bir File nesnesi oluşturuyoruz ki hem adını alabilelim hem de açabilelim
                 File file = new File(filePath);
 
                 HBox dosyaKutusu = new HBox(10);
                 dosyaKutusu.setAlignment(Pos.CENTER_LEFT);
-                // YENİ: Kutuya tıklandığını belli etmek için fareyi el (hand) ikonuna çeviriyoruz
                 dosyaKutusu.setStyle("-fx-background-color: white; -fx-padding: 12 18; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 4); -fx-cursor: hand;");
 
                 Label ikon = new Label("📄");
                 ikon.setStyle("-fx-font-size: 22px;");
 
-                // YENİ: Uzun dizin yolunu değil, sadece dosyanın adını (örn: rapor.pdf) göster
+                // uzun yolu değil, sadece dosyanın adını göster
                 Label isimLabel = new Label(file.getName());
                 isimLabel.setStyle("-fx-text-fill: #1d4ed8; -fx-font-weight: bold;");
 
-                // YENİ: Tüm beyaz kutucuğa tıklama özelliği kazandırıyoruz
+                // tüm beyaz kutucuğa tıklama özelliği kazandırır
                 dosyaKutusu.setOnMouseClicked(e -> dosyayiAc(file));
 
                 dosyaKutusu.getChildren().addAll(ikon, isimLabel);
                 filesContainer.getChildren().add(dosyaKutusu);
             }
         } else {
-            // Dosya yoksa bilgi ver
+            // dosya yoksa bilgi ver
             Label yokLabel = new Label("Bu göreve eklenmiş herhangi bir dosya bulunmuyor.");
             yokLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-style: italic;");
             filesContainer.getChildren().add(yokLabel);
         }
     }
 
-    // YENİ: Tıklanan dosyayı bilgisayarın varsayılan uygulamasıyla (PDF okuyucu, Word vb.) açan sihirli metot
+    // tıklanan dosyayı bilgisayarın varsayılan uygulamasıyla açan metot
     private void dosyayiAc(File file) {
         try {
             if (file.exists()) {
@@ -93,6 +91,7 @@ public class TaskDetailPageController {
     }
 
     @FXML
+    // gönderilen mesaj kullanıcı adı ile birlikte kaydedilir
     private void handleSendQuestion() {
         try {
             String question = questionArea.getText().trim();

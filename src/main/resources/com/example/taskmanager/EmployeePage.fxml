@@ -84,9 +84,9 @@
 
                         <HBox spacing="10" styleClass="sub-menu-item" onMouseClicked="#teslimEdilmeyenGorevler" alignment="CENTER_LEFT">
                             <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
-                                <Image url="@images/pngwing.com.png" />
+                                <Image url="@images/exclamation.png" />
                             </ImageView>
-                            <Label text="Teslim Edilmeyenler" styleClass="menu-text" style="-fx-text-fill: white;"/>
+                            <Label text="Teslim Edilmeyenler" styleClass="menu-text" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
                         </HBox>
 
                     </VBox>

@@ -21,7 +21,6 @@ public class EmployeePageController {
     @FXML private HBox gorevKartAlani;
     @FXML private Label panelBaslik;
     @FXML private AnchorPane anchorPane;
-
     @FXML private Label profilAdLabel;
     @FXML private Label profilRolLabel;
     @FXML private Label panelAciklamasi;
@@ -32,12 +31,11 @@ public class EmployeePageController {
 
     @FXML private Label yeniGorevNokta;
 
-    /** STACK - en son eklenen en başta gözüksün diye */
+    /** STACK - kullanıcının gezdiği sayfalar tutulur */
     private final Stack<String> viewHistory = new Stack<>();
 
-    /** HASH SET - arama için */
+    /** HASH SET - arama kolaylığı için - yıldızlı görevlerin başlıklarını kümeye ekler, görevin yıldızlı olup olmadığı anında tespit edilebilir */
     private final HashSet<String> starredTitles = new HashSet<>();
-    private final Stack<TaskNode> starStack = new Stack<>();
 
     private static final String VIEW_TUM      = "TÜM GÖREVLERİM";
     private static final String VIEW_YAKLASAN = "Son Tarihi Yaklaşanlar";
@@ -48,6 +46,7 @@ public class EmployeePageController {
     @FXML
     public void initialize() { }
 
+    //giriş yapan kullanıcının bilgilerini getirir
     public void initWithUser(User user) {
         this.currentUser = user;
 
@@ -70,6 +69,7 @@ public class EmployeePageController {
         tumGorevleriGoster();
     }
 
+    //görülmemiş görevler varsa nokta koy
     private void refreshYeniNokta() {
         if (yeniGorevNokta == null || currentUser == null) return;
         boolean var = TaskService.hasUnseenNewTasksForEmployee(currentUser.getUsername());
@@ -132,7 +132,6 @@ public class EmployeePageController {
                 yaklasanlar.offer(t);
             }
         }
-
         kartlariEkrana(yaklasanlar, true);
     }
 
@@ -157,7 +156,7 @@ public class EmployeePageController {
     private void yeniGorevler() {
         viewHistory.push(VIEW_YENI);
         if (panelBaslik != null) panelBaslik.setText(VIEW_YENI);
-        if (panelAciklamasi != null) { // Eklendi
+        if (panelAciklamasi != null) {
             panelAciklamasi.setText("Yönetici tarafından son 3 gün içinde atanan görevler görüntülenmektedir.");
         }
 
@@ -180,7 +179,7 @@ public class EmployeePageController {
             panelBaslik.setText(VIEW_TAMAMLANAN);
         }
         if (panelAciklamasi != null) { // Eklendi
-            panelAciklamasi.setText("Tamamlanıp ve arşive kaldırılan görevler görüntülenmektedir.");
+            panelAciklamasi.setText("Tamamlanıp arşive kaldırılan görevler görüntülenmektedir.");
         }
 
         List<TaskNode> tamamlananlar =
@@ -270,6 +269,7 @@ public class EmployeePageController {
         gorevKartAlani.getChildren().addAll(sutun1, sutun2, sutun3);
     }
 
+    /** PRIORITY QUEUE -> LINKED LIST - Öncelikli kuyruktan teslim tarihine göre sıralı olarak çıkan görevler, sıralama korunarak bir bağlı listeye eklenir*/
     private void kartlariEkrana(PriorityQueue<TaskNode> pq, boolean urgencyBadge) {
         gorevKartAlani.getChildren().clear();
 
@@ -324,6 +324,7 @@ public class EmployeePageController {
         gorevKartAlani.getChildren().addAll(sutun1, sutun2, sutun3);
     }
 
+    //görevin acilliğini hesaplayıp döndürür
     private String urgencyHesapla(LocalDate deadline) {
         if (deadline == null) {
             return "NORMAL";
@@ -334,7 +335,6 @@ public class EmployeePageController {
         if (gunFarki <= 0) {
             return "KRITIK";
         }
-
         if (gunFarki <= 7) {
             return "YAKLASAN";
         }
@@ -342,9 +342,7 @@ public class EmployeePageController {
         return "NORMAL";
     }
 
-    // -------------------------------------------------------------------------
-    // KART TASARIMI (TEMİZLENMİŞ VE GÜNCELLENMİŞ SÜRÜM)
-    // -------------------------------------------------------------------------
+    //görevleri gösterecek kartın tasarımını oluşturup ekrana çizmek için metot
     private VBox kartTasarimiOlustur(TaskNode gorev, String badgeRenk, String urgencyKey) {
         VBox kart = new VBox();
         kart.getStyleClass().add("task-card");
@@ -540,7 +538,7 @@ public class EmployeePageController {
             cb.setWrapText(true);
             cb.setMaxWidth(160);
 
-            // Eğer veritabanında (JSON'da) önceden işaretlenmişse tikli başlat
+            //eğer veritabanında (JSON'da) önceden işaretlenmişse tikli başlat
             if (isDone) {
                 cb.setSelected(true);
             }
@@ -556,7 +554,7 @@ public class EmployeePageController {
             if (isDep) {
                 adimSatiri.setStyle("-fx-padding: 0 0 0 15;");
 
-                // Eğer bir önceki üst görev tamamlanmadıysa ve bu görev de DONE değilse kilitli kalsın
+                //eğer bir önceki üst görev tamamlanmadıysa ve bu görev de DONE değilse kilitli kalsın
                 if (!isDone) {
                     int suAnkiIdx = cbs.size() - 1;
                     if (suAnkiIdx > 0 && !cbs.get(suAnkiIdx - 1).isSelected()) {
@@ -597,9 +595,6 @@ public class EmployeePageController {
         Separator s2 = new Separator();
         s2.setStyle("-fx-opacity: 0.3;");
 
-        // ---------------------------------------------------------------------
-        // GÖREVİ TAMAMLA BUTONU / COMPLETED LABEL
-        // ---------------------------------------------------------------------
         boolean buKullaniciTamamladi =
                 gorev.isCompletedBy(currentUser.getUsername());
 
@@ -637,7 +632,7 @@ public class EmployeePageController {
             completedLabel.setVisible(false);
             completedLabel.setManaged(false);
 
-            // Başlangıçta halihazırda var olan hafızadaki tiklere göre ilerlemeyi hesapla
+            //başlangıçta halihazırda var olan hafızadaki tiklere göre ilerlemeyi hesapla
             double ilkProgress = cbs.isEmpty() ? 0 : (double) cbs.stream().filter(CheckBox::isSelected).count() / cbs.size();
             pb.setProgress(ilkProgress);
             yuzdeLabel.setText("%" + Math.round(ilkProgress * 100));
@@ -658,9 +653,7 @@ public class EmployeePageController {
             tamamlaButton.setStyle("-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 14; -fx-opacity: 1; -fx-cursor: hand;");
         }
 
-        // ---------------------------------------------------------------------
-        // ANLIK TİK AKSİYONU VE VERİTABANINA ANINDA KAYIT MANTIĞI
-        // ---------------------------------------------------------------------
+        // anlık tik aksiyonu ve json'a kayıt
         if (!buKullaniciTamamladi) {
             cbs.forEach(c -> c.setOnAction(e -> {
                 int idx = cbs.indexOf(c);
@@ -674,7 +667,7 @@ public class EmployeePageController {
                     gorev.getSteps().set(idx, orijinalAdim.replace("[TAMAMLANDI]", "").trim());
                 }
 
-                // Bağlı kilit mekanizması yönetimi
+                //bağlı kilit mekanizması yönetimi
                 if (idx + 1 < cbs.size() && gorev.getSteps().get(idx + 1).contains("[DEPENDENT]")) {
                     CheckBox altGorev = cbs.get(idx + 1);
                     HBox altSatir = (HBox) adimlarKutusu.getChildren().get(idx + 1);
@@ -684,15 +677,14 @@ public class EmployeePageController {
                         altGorev.setDisable(false);
                         kilitIkonu.setText("🔓");
                     } else {
-                        // Zincirleme kapat yardımcı metodunu çağırır
                         zincirlemeKapat(cbs, adimlarKutusu, idx + 1, gorev.getSteps());
                     }
                 }
 
-                // Veritabanını doğrudan ve zorunlu olarak JSON'a anlık kaydediyoruz
+                //veritabanını doğrudan ve zorunlu olarak JSON'a anlık kaydet
                 TaskService.zorunluKaydet();
 
-                // İlerleme çubuğunu ve "Görevi Tamamla" butonunu güncelle
+                //ilerleme çubuğunu ve "Görevi Tamamla" butonunu güncelle
                 double p = (double) cbs.stream().filter(CheckBox::isSelected).count() / cbs.size();
                 pb.setProgress(p);
                 yuzdeLabel.setText("%" + Math.round(p * 100));
@@ -762,13 +754,9 @@ public class EmployeePageController {
 
         return kart;
     }
-    // -------------------------------------------------------------------------
-    // YARDIMCI METODLAR
-    // -------------------------------------------------------------------------
-    /**
-     * Üst görevin tiki kaldırıldığında ona bağlı olan tüm alt görevleri
-     * recursive (zincirleme) olarak kilitleyen ve tiklerini sıfırlayan yardımcı metot.
-     */
+
+
+    //üst görevin tiki kaldırıldığında ona bağlı olan tüm alt görevleri recursive (zincirleme) olarak kilitleyen ve tiklerini sıfırlayan yardımcı metot
     private void zincirlemeKapat(List<CheckBox> cbs, VBox adimlarKutusu, int index, List<String> steps) {
         if (index >= cbs.size()) return;
 
@@ -825,8 +813,6 @@ public class EmployeePageController {
                 panelAciklamasi.setText("Görevlerinin son teslim tarihlerini takvim üzerinden takip edebilirsin.");
             }
 
-            //anchorPane.getChildren().setAll(takvimSayfasi);
-
             gorevKartAlani.getChildren().clear();
             HBox.setHgrow(takvimSayfasi, Priority.ALWAYS);
             gorevKartAlani.getChildren().add(takvimSayfasi);
@@ -851,6 +837,7 @@ public class EmployeePageController {
         } catch (Exception e) { e.printStackTrace(); }
     }
 
+    // çalışan profili için baş harfleri alan metot
     private String basHarfleriAl(String adSoyad) {
         if (adSoyad == null || adSoyad.trim().isEmpty()) {
             return "?";
