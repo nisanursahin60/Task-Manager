@@ -3,28 +3,30 @@
     "id": "da3d9709-b469-41f8-889a-9cd80f01cbbb",
     "title": "OTEL AĞ TASARIMI",
     "steps": [
-      "VLAN Yapılandırması",
-      "IP Adresleme",
-      "[DEPENDENT]Simülasyon Testi"
+      "1. VLAN Yapılandırması [TAMAMLANDI]",
+      "2. IP Adresleme ve DHCP Ataması [TAMAMLANDI]",
+      "[DEPENDENT] • Simülasyon Testi ve Raporlama [TAMAMLANDI]"
     ],
     "assignedEmployees": [
       "elif"
     ],
     "deadline": "2026-05-25",
     "managerName": "Ahmet Yıldız",
-    "description": "Otel projesi için ağ altyapısının Packet Tracer üzerinde simüle edilmesi, VLAN atamalarının ve IP yönlendirmelerinin yapılması.",
-    "starred": false,
+    "description": "GrandMarmaraOtel projesi için ağ altyapısının Cisco Packet Tracer üzerinde kapsamlı bir şekilde simüle edilmesi gerekmektedir. Bu proje, otelin tüm katlarındaki misafir ve personel ağ trafiğini birbirinden izole etmeyi ve yüksek performans sağlamayı amaçlamaktadır. Öncelikle zemin kattaki lobi, restoran Tobacco ve toplantı salonları için ayrı sanal ağlar (VLAN) oluşturulmalıdır. Misafirlerin kullanacağı Wi-Fi ağı, güvenlik kısıtlamaları içerecek ve DHCP sunucuları üzerinden otomatik yapılandırılacaktır. Yönetim ve muhasebe departmanlarının ağları ise yüksek güvenlikli olacak ve dışarıdan erişime kesinlikle kapatılacaktır. Odalardaki IoT destekli cihazlar ve akıllı oda servisi istekleri için ayrı bir system yapılandırılması şarttır. Kat anahtarları (switch) arasında trunk bağlantılar kurulmalı ve döngü (loop) oluşumunu engelleyecek protokoller devreye alınmalıdır. Omurga (core) anahtarlar üzerinden departmanlar arası gerekli yönlendirmeler (inter-VLAN routing) hatasız bir şekilde sağlanacaktır. Merkezi sunucu kurularak her VLAN için farklı IP bloklarından dinamik IP dağıtımı yapılacaktır. Ağın kesintisiz çalışması için yedekli bir topoloji tasarlanmalı ve ağ geçidi yedekliliği aktif edilmelidir. Ayrıca, dış ağa çıkışta bir güvenlik duvarı konumlandırılarak erişim kontrol listeleri (ACL) yazılacaktır. Personel tarafında kullanılacak iletişim sistemleri için veri paketlerine öncelik veren QoS yapılandırması unutulmamalıdır. Sistem odasındaki ana sunucuların IP adresleri statik olarak atanmalı ve kayıtları sisteme girilmelidir. Tüm cihazların konfigürasyon dosyaları yedeklenerek güvenli bir sunucuda arşivlenecektir. Test aşamasında farklı VLAN\u0027lardaki cihazların birbirlerine ping atabildiği veya atamadığı laboratuvar standartlarına göre doğrulanmalıdır. Proje tamamlandığında detaylı bir topoloji haritası ve final raporu hazırlanarak teslim edilecektir.",
+    "starred": true,
     "createdAt": "2026-01-01T00:00",
-    "completedEmployees": [],
+    "completedEmployees": [
+      "elif"
+    ],
     "seenBy": []
   },
   {
     "id": "0d01a1e0-1813-4a92-98b8-daab1da14372",
-    "title": "VERİTABANI OPTİMİZASYONU",
+    "title": "HASTALIK TAKİP SİSTEMİ",
     "steps": [
-      "Mevcut sorguların analizi",
-      "Tablo indekslemelerinin yapılması",
-      "[DEPENDENT]Performans testlerinin uygulanması"
+      "1. FXML dosyalarının bağlanması [TAMAMLANDI]",
+      "2. Hasta ve Doktor Login ekranının kodlanması",
+      "[DEPENDENT] • JSON üzerinden veri okuma/yazma testleri"
     ],
     "assignedEmployees": [
       "elif",
@@ -32,7 +34,7 @@
     ],
     "deadline": "2026-06-15",
     "managerName": "Ahmet Yıldız",
-    "description": "Müşteri verilerinin tutulduğu tabloların indekslenmesi ve sistem sorgularının hızlandırılması işlemleri.",
+    "description": "JavaFX altyapısı kullanılarak geliştirilmekte olan Hastalık Takip Sistemi için kullanıcı arayüzü ve veri kalıcılığı adımlarının tamamlanması gerekmektedir. Projenin en kritik aşamalarından biri olan doktor ve hasta giriş (login) fonksiyonlarının hatasız bir şekilde çalışması sağlanmalıdır. Sisteme girilen tüm hasta kayıtları, randevu bilgileri ve reçete detayları JSON formatında yerel diske kaydedilmeli ve okunmalıdır. FXML dosya yollarında yaşanan sorunların giderilmesi için projenin modül yapısı ve kaynak dizini yeniden düzenlenecektir. Arayüz tarafında, doktorların hastalarını listeleyebileceği ve geçmiş sağlık durumlarını takip edebileceği bir ağaç yapısı (Tree Structure) oluşturulmalıdır. Hasta bilgi ekranlarında kullanılacak butonlar ve veri giriş alanları, kullanıcı deneyimini artıracak şekilde Scene Builder üzerinden güncellenecektir. Veri kalıcılığını sağlarken Gson kütüphanesi kullanılarak nesne-JSON dönüşümleri (serialization) optimize edilmelidir. Giriş ekranında çok faktörlü kimlik doğrulama (MFA) veya Microsoft Authenticator entegrasyonu benzeri bir güvenlik katmanı simüle edilmelidir. Sistemde birden fazla hastanın aynı anda kaydedilmesi durumunda oluşabilecek veri çakışmalarını önlemek için asenkron yazma işlemleri eklenecektir. Uygulamanın ana ekranında, yaklaşan randevuları ve kritik hastaları vurgulayan dinamik bir bildirim paneli tasarlanacaktır. JavaFX thread yönetimi kullanılarak, arka planda veri yüklenirken arayüzün donması kesinlikle engellenmelidir. Projenin bir sonraki fazında eklenecek olan grafiksel istatistikler için altyapı sınıfları şimdiden oluşturulmalıdır. Kod blokları arasındaki bağımlılıkları azaltmak için MVC mimarisine katı bir şekilde sadık kalınmalıdır. Sistemdeki tüm form doğrulamaları (validation) backend tarafına veri gitmeden önce arayüzde kontrol edilecek ve kullanıcılara uyarı mesajları gösterilecektir. Başarılı bir şekilde giriş yapan kullanıcıların oturum bilgileri bir Session sınıfı içerisinde tutularak yetki kontrolleri sağlanacaktır. Bu görev tamamlandığında uygulamanın baştan sona tam fonksiyonel bir prototipi ortaya çıkmış olacaktır.",
     "starred": false,
     "createdAt": "2026-01-01T00:01",
     "completedEmployees": [],
@@ -40,11 +42,11 @@
   },
   {
     "id": "9c7d4132-0ae1-4c50-8d1c-96174cfc2d6e",
-    "title": "API ENTEGRASYONU",
+    "title": "İK MODÜL ENTEGRASYONU",
     "steps": [
-      "API anahtarlarının alınması",
-      "Bağlantı kodlarının yazılması",
-      "[DEPENDENT]Gelen verilerin arayüze basılması"
+      "1. İK gereksinimlerinin ve form alanlarının belirlenmesi [TAMAMLANDI]",
+      "2. Arayüzün ve veritabanı tablolarının oluşturulması",
+      "[DEPENDENT] • Geliştirilen modülün İK ekibi tarafından test edilmesi"
     ],
     "assignedEmployees": [
       "elif",
@@ -52,7 +54,7 @@
     ],
     "deadline": "2026-05-18",
     "managerName": "Ahmet Yıldız",
-    "description": "Üçüncü parti hava durumu ve döviz kurları API\u0027lerinin sisteme entegre edilmesi ve dönen JSON verilerinin parse edilmesi.",
+    "description": "Mevcut İK performans değerlendirme sistemine yeni bir 360 derece geri bildirim modülünün entegre edilmesi işlemi. İnsan Kaynakları departmanı (Zeynep) iş kurallarını, yetki matrisini ve form metinlerini belirleyecek, Yazılım departmanı (Elif) ise bu kuralları sisteme kodlayacaktır. Veri güvenliği kurallarına dikkat edilerek çalışanların birbirine verdiği puanların anonim kalması sağlanmalıdır.",
     "starred": false,
     "createdAt": "2026-01-01T00:02",
     "completedEmployees": [],
@@ -60,18 +62,18 @@
   },
   {
     "id": "16e62396-2128-46a1-9191-fddd3706cf82",
-    "title": "KULLANICI GİRİŞ SİSTEMİ GÜVENLİĞİ",
+    "title": "8-BİT BELLEK TASARIMI",
     "steps": [
-      "SHA-256 algoritmasının entegrasyonu",
-      "Eski şifrelerin hash\u0027lenerek güncellenmesi",
-      "[DEPENDENT]Google reCAPTCHA v3 kurulumu"
+      "1. Logisim üzerinde memory cell tasarımı [TAMAMLANDI]",
+      "2. Video1 modülünün entegrasyonu",
+      "[DEPENDENT] • Emu8086 Assembly ile bellek adresleme testi"
     ],
     "assignedEmployees": [
       "elif"
     ],
     "deadline": "2026-05-20",
     "managerName": "Ahmet Yıldız",
-    "description": "Login sayfasındaki şifrelerin MD5 yerine SHA-256 ile şifrelenmesi ve hatalı girişlerde Captcha doğrulaması eklenmesi.",
+    "description": "Logisim-evolution kullanılarak 8-bitlik bir bilgisayar mimarisi için temel bellek hücrelerinin tasarlanması. Özel \u0027video1\u0027 bellek hücresi komponentinin oluşturulması ve sistemdeki genel yazmaçlara (register) entegre edilmesi. Donanım tasarımının yanı sıra Emu8086 üzerinde düşük seviye Assembly diliyle bellek adresleme, register kullanımı ve bayrak (flag) yönetimi kodlarının yazılarak simülasyonun sorunsuz çalıştığının kanıtlanması.",
     "starred": false,
     "createdAt": "2026-01-01T00:03",
     "completedEmployees": [
@@ -81,11 +83,11 @@
   },
   {
     "id": "4617acb7-35ed-4c5f-bc6d-21ac541c5eb4",
-    "title": "MOBİL UYUMLULUK (RESPONSIVE) TESTLERİ",
+    "title": "UI/UX RESPONSIVE TESTLERİ",
     "steps": [
-      "iPhone ve Android ekranlarında test",
-      "Taşan menülerin Hamburger menüye çevrilmesi",
-      "[DEPENDENT]Canlı sunucuya (Production) aktarım"
+      "1. Pazarlama ekibinin UI/UX hatalarını raporlaması [TAMAMLANDI]",
+      "2. Yazılım ekibinin CSS ve Grid güncellemelerini yapması",
+      "[DEPENDENT] • Canlı sunucuya (Production) aktarım"
     ],
     "assignedEmployees": [
       "elif",
@@ -93,7 +95,7 @@
     ],
     "deadline": "2026-05-28",
     "managerName": "Ahmet Yıldız",
-    "description": "Web uygulamasının tablet ve telefon ekran boyutlarında düzgün göründüğünün test edilmesi ve CSS Grid hatalarının giderilmesi.",
+    "description": "Web uygulamasının tablet ve telefon ekran boyutlarında düzgün göründüğünün test edilmesi ve müşteri alışkanlıklarına göre optimize edilmesi. Pazarlama ekibi (Can) kullanıcı deneyimi açısından görsellerin, renk paletinin ve butonların yerleşimini kontrol edip onaylayacak, yazılım ekibi (Elif) ise CSS Grid ve medya sorgularını (media queries) güncelleyerek teknik sorunları giderecektir.",
     "starred": false,
     "createdAt": "2026-01-01T00:04",
     "completedEmployees": [
@@ -105,9 +107,9 @@
     "id": "fb293df9-8a19-47b3-bb8b-a440a163b71c",
     "title": "ÖDEME SİSTEMİ GÜNCELLEMESİ",
     "steps": [
-      "Iyzico Sandbox ortamının kurulması",
-      "3D Secure yönlendirme sayfasının tasarımı",
-      "[DEPENDENT]Gerçek ortam (Live) API anahtarlarının girilmesi"
+      "1. Iyzico Sandbox ortamının kurulması [TAMAMLANDI]",
+      "2. 3D Secure yönlendirme sayfasının tasarımı",
+      "[DEPENDENT] • Gerçek ortam (Live) API anahtarlarının girilmesi"
     ],
     "assignedEmployees": [
       "elif"
@@ -122,12 +124,12 @@
   },
   {
     "id": "c3328fe1-761d-4a04-9d34-98aa7b3eff97",
-    "title": "SUNUCU GEÇİŞİ (MIGRATION)",
+    "title": "SUNUCU GEÇİŞİ",
     "steps": [
-      "AWS EC2 instance oluşturulması",
-      "Veritabanı dump alınıp buluta yüklenmesi",
-      "DNS ayarlarının güncellenmesi (Route 53)",
-      "[DEPENDENT]Eski sunucuların kapatılması"
+      "1. AWS EC2 instance oluşturulması",
+      "2. Veritabanı dump alınıp buluta yüklenmesi",
+      "3. DNS ayarlarının güncellenmesi (Route 53)",
+      "[DEPENDENT] • Eski sunucuların kapatılması"
     ],
     "assignedEmployees": [
       "elif",
@@ -143,11 +145,11 @@
   },
   {
     "id": "24c0e729-22f8-484b-aab6-1a341385317e",
-    "title": "YÖNETİCİ PANELİ LOG SİSTEMİ",
+    "title": "PANEL LOG SİSTEMİ",
     "steps": [
-      "Log tablosunun veritabanına eklenmesi",
-      "Controller içine kayıt kodlarının yazılması",
-      "[DEPENDENT]Yönetici arayüzünde logların listelenmesi"
+      "1. Log tablosunun veritabanına eklenmesi",
+      "2. Controller içine kayıt kodlarının yazılması",
+      "[DEPENDENT] • Yönetici arayüzünde logların listelenmesi"
     ],
     "assignedEmployees": [
       "elif"
@@ -162,11 +164,11 @@
   },
   {
     "id": "99ac597d-230d-46ab-899c-5b7307c6b29f",
-    "title": "E-POSTA BİLDİRİM SİSTEMİ",
+    "title": "E-FATURA MAİL SİSTEMİ",
     "steps": [
-      "SMTP sunucu ayarlarının yapılması",
-      "JavaMail kütüphanesinin projeye dahil edilmesi",
-      "Zamanlanmış görevlerin (Cron Job) ayarlanması"
+      "1. Fatura PDF şablonunun oluşturulması ve onaylanması [TAMAMLANDI]",
+      "2. JavaMail entegrasyonu ve test maillerinin atılması",
+      "3. Canlı sistemde zamanlanmış görevlerin (Cron Job) devreye alınması"
     ],
     "assignedEmployees": [
       "elif",
@@ -174,7 +176,7 @@
     ],
     "deadline": "2026-05-30",
     "managerName": "Ahmet Yıldız",
-    "description": "Yeni bir görev atandığında veya görevin teslim tarihine 1 gün kaldığında çalışanın şirket mailine otomatik hatırlatma e-postası atılması.",
+    "description": "Muhasebe sisteminde GİB üzerinden kesilen e-faturaların müşterilere otomatik olarak e-posta ile gönderilmesinin sağlanması. Muhasebe departmanı (Ayşe) yasal fatura formatını, içeriği ve kullanılacak e-posta şablonunu iletecek; Yazılım departmanı (Elif) ise SMTP ayarlarını yaparak faturaların PDF olarak eke otomatik eklenmesini kodlayacaktır.",
     "starred": false,
     "createdAt": "2026-01-01T00:08",
     "completedEmployees": [
@@ -187,9 +189,9 @@
     "id": "06c20c2e-0398-42a6-a802-fa06a825e75b",
     "title": "DOKÜMANTASYON GÜNCELLEMESİ",
     "steps": [
-      "Sınıf (Class) diyagramlarının çizilmesi",
-      "Eksik fonksiyonlara Javadoc eklenmesi",
-      "[DEPENDENT]PDF raporunun oluşturulması"
+      "1. Sınıf (Class) diyagramlarının çizilmesi",
+      "2. Eksik fonksiyonlara Javadoc eklenmesi",
+      "[DEPENDENT] • PDF raporunun oluşturulması"
     ],
     "assignedEmployees": [
       "elif"
@@ -204,16 +206,18 @@
   },
   {
     "id": "4842b02a-92b3-4f93-bfa8-5fed02aa84b3",
-    "title": "ayşe",
+    "title": "PERSONEL İŞE ALIM SÜRECİ",
     "steps": [
-      "1. adım"
+      "1. Gelen CV\u0027lerin ön elemeden geçirilmesi [TAMAMLANDI]",
+      "[DEPENDENT] • Uygun adayların mülakata çağrılması",
+      "2. İK yetkinlik mülakatlarının yapılması"
     ],
     "assignedEmployees": [
       "ayse"
     ],
-    "deadline": "2026-05-12",
+    "deadline": "2026-05-20",
     "managerName": "Ahmet Yıldız",
-    "description": "Bu görev için henüz bir açıklama eklenmemiştir.",
+    "description": "Yazılım ekibi için yeni açılan Junior Developer pozisyonuna uygun adayların taranması ve mülakat sürecinin organize edilmesi.",
     "starred": false,
     "attachedFiles": [],
     "createdAt": "2026-01-01T00:10",
@@ -222,14 +226,18 @@
   },
   {
     "id": "64edc389-8c3d-428c-8f7c-23567d7bdab3",
-    "title": "ayse",
-    "steps": [],
+    "title": "AYLIK BORDRO HESAPLAMALARI",
+    "steps": [
+      "1. Puantaj verilerinin sistemden çekilmesi",
+      "2. Mesai ve kesintilerin hesaplanması",
+      "[DEPENDENT] • SGK bildirgelerinin onaylanması"
+    ],
     "assignedEmployees": [
       "ayse"
     ],
     "deadline": "2026-05-31",
     "managerName": "Ahmet Yıldız",
-    "description": "Bu görev için henüz bir açıklama eklenmemiştir.",
+    "description": "Mayıs ayı çalışan maaş bordrolarının hazırlanması ve e-Devlet üzerinden SGK girişlerinin tamamlanması.",
     "starred": false,
     "attachedFiles": [],
     "createdAt": "2026-01-01T00:11",
@@ -238,16 +246,18 @@
   },
   {
     "id": "30fc8381-7673-4a12-b7fa-dd60bac23452",
-    "title": "elifin gorev",
+    "title": "GÜVENLİK DUVARI GÜNCELLEMESİ",
     "steps": [
-      "1. adım"
+      "1. Fortinet yapılandırma yedeğinin alınması [TAMAMLANDI]",
+      "2. Firmware güncellemesinin gece başlatılması",
+      "[DEPENDENT] • Şube arası VPN bağlantılarının test edilmesi"
     ],
     "assignedEmployees": [
       "elif"
     ],
-    "deadline": "2026-05-31",
+    "deadline": "2026-06-05",
     "managerName": "Ahmet Yıldız",
-    "description": "Bu görev için henüz bir açıklama eklenmemiştir.",
+    "description": "Şirket ağındaki güvenlik zafiyetlerini kapatmak amacıyla ana güvenlik duvarının en güncel sürüme yükseltilmesi.",
     "starred": false,
     "attachedFiles": [],
     "createdAt": "2026-05-12T15:32:26.455601300",
@@ -258,17 +268,18 @@
   },
   {
     "id": "10226e51-131d-4a32-a5f2-8c8484737728",
-    "title": "deneme",
+    "title": "KULLANICI DAVRANIŞ ANALİZİ",
     "steps": [
-      "1. ilk adım",
-      "2. sonraki"
+      "1. Google Analytics raw verisinin dışa aktarılması [TAMAMLANDI]",
+      "2. Veri temizliğinin ve filtrelemesinin yapılması",
+      "[DEPENDENT] • PowerBI üzerinde dashboard hazırlanması"
     ],
     "assignedEmployees": [
       "mehmet"
     ],
-    "deadline": "2026-05-15",
+    "deadline": "2026-06-15",
     "managerName": "Ahmet Yıldız",
-    "description": "açıklama var",
+    "description": "Son çeyreğe ait kullanıcı site içi hareketlerinin analiz edilerek yönetime sunulmak üzere görselleştirilmesi ve API üzerinden raporlanması.",
     "starred": false,
     "attachedFiles": [],
     "createdAt": "2026-05-12T16:32:07.190114",
@@ -277,20 +288,20 @@
   },
   {
     "id": "05416b84-ed24-4e68-aff5-ebf82c3fe2b8",
-    "title": "kart secme",
+    "title": "MÜŞTERİ DESTEK EĞİTİMİ",
     "steps": [
-      "1. gizemi sec",
-      "2. cenki sec",
-      "3. deryayi sec"
+      "1. Yeni iade politikalarının okunması [TAMAMLANDI]",
+      "2. Canlı destek (Chat) simülasyonlarının yapılması",
+      "[DEPENDENT] • Eğitim sonuçlarının raporlanması"
     ],
     "assignedEmployees": [
       "derya",
       "gizem",
       "cenk"
     ],
-    "deadline": "2026-05-22",
+    "deadline": "2026-06-22",
     "managerName": "Ahmet Yıldız",
-    "description": "deneme",
+    "description": "Yaz döneminde satışlarla birlikte artması beklenen müşteri destek taleplerine karşı tüm destek ekibinin eğitilmesi. Derya, Gizem ve Cenk, güncellenen ürün iade politikaları hakkında birbirleriyle senaryo bazlı mülakatlar yapacak, bilet (ticket) yanıtlama sürelerini optimize edecek ve yoğun döneme hazır bulunuşluk seviyelerini maksimuma çıkaracaktır.",
     "starred": false,
     "attachedFiles": [],
     "createdAt": "2026-05-18T22:51:53.968912",
@@ -301,25 +312,21 @@
   },
   {
     "id": "1189b198-f54b-4bb8-9c49-865ec6d2f005",
-    "title": "dosya ",
+    "title": "VERİTABANI YEDEKLEMESİ",
     "steps": [
-      "1. adım4"
+      "1. Gece yarısı veritabanı bağlantılarının askıya alınması",
+      "2. Dump dosyasının oluşturulması",
+      "[DEPENDENT] • S3 bucket üzerine şifreli yüklemenin yapılması"
     ],
     "assignedEmployees": [
-      "mehmet",
-      "elif",
       "kerem",
-      "buse",
-      "berk",
-      "umut"
+      "buse"
     ],
-    "deadline": "2026-05-29",
+    "deadline": "2026-05-10",
     "managerName": "Ahmet Yıldız",
-    "description": "açıklama2",
+    "description": "Muhasebe departmanının kullandığı ana ERP sisteminin veritabanının güvenli bir şekilde yedeklenmesi işlemi. Kerem ve Buse, sunucu üzerindeki PostgreSQL veritabanı dump işlemlerini gerçekleştirecek, verileri AES-256 ile şifreleyerek felaket kurtarma senaryosu kapsamında AWS S3 bulut depolarına aktaracaktır.",
     "starred": false,
-    "attachedFiles": [
-      "C:\\Users\\Lenovo\\Pictures\\Screenshots\\Ekran görüntüsü 2026-05-20 151032.png"
-    ],
+    "attachedFiles": [],
     "createdAt": "2026-05-20T15:36:00.131903900",
     "completedEmployees": [],
     "seenBy": [
@@ -329,23 +336,21 @@
   },
   {
     "id": "0d540b74-fd5f-45bb-b027-11ad8cb768e2",
-    "title": "dosyagorevdeneme",
-    "steps": [],
+    "title": "ANKET ALTYAPISI KODLAMASI",
+    "steps": [
+      "1. Veritabanı tablolarının tasarlanması [TAMAMLANDI]",
+      "2. REST API uç noktalarının (POST) kodlanması",
+      "[DEPENDENT] • Swagger dökümantasyonunun hazırlanması"
+    ],
     "assignedEmployees": [
-      "mehmet",
-      "elif",
-      "kerem",
-      "buse",
       "berk",
       "umut"
     ],
-    "deadline": "2026-05-23",
+    "deadline": "2026-06-18",
     "managerName": "Ahmet Yıldız",
-    "description": "mkf",
+    "description": "Pazarlama ekibinin müşterilere göndereceği memnuniyet anketi için özel ve bağımsız bir form modülünün kodlanması. Berk ve Umut, anket yanıtlarının doğrudan veritabanına güvenli bir şekilde (SQL Injection önlemleri alınarak) yazılmasını sağlayacak backend API uç noktalarını (endpoints) hazırlayacaktır.",
     "starred": false,
-    "attachedFiles": [
-      "C:\\Users\\Lenovo\\Pictures\\Screenshots\\Ekran görüntüsü 2026-05-20 151032.png"
-    ],
+    "attachedFiles": [],
     "createdAt": "2026-05-20T16:18:10.473841700",
     "completedEmployees": [],
     "seenBy": [
@@ -354,25 +359,21 @@
   },
   {
     "id": "906c661a-1a89-4b6f-b35a-b9af13496581",
-    "title": "testupdate",
+    "title": "SUNUCU YEDEKLERİNİN TESTİ",
     "steps": [
-      "1. jfkjf"
+      "1. Son alınan veritabanı yedeğinin indirilmesi",
+      "2. Yerel test ortamına Restore işleminin yapılması",
+      "[DEPENDENT] • Tablo bütünlüğünün ve veri kaybının kontrol edilmesi"
     ],
     "assignedEmployees": [
       "mehmet",
-      "elif",
-      "kerem",
-      "buse",
-      "berk",
-      "umut"
+      "elif"
     ],
-    "deadline": "2027-04-30",
+    "deadline": "2026-05-14",
     "managerName": "Ahmet Yıldız",
-    "description": ".",
+    "description": "Herhangi bir felaket senaryosuna karşı, alınan otomatik backup dosyalarının gerçekten çalışıp çalışmadığının manuel test edilmesi.",
     "starred": false,
-    "attachedFiles": [
-      "C:\\Users\\Lenovo\\Pictures\\Screenshots\\Ekran görüntüsü 2026-05-20 163352.png"
-    ],
+    "attachedFiles": [],
     "createdAt": "2026-05-20T17:13:16.812400400",
     "completedEmployees": [],
     "seenBy": [
@@ -382,18 +383,22 @@
   },
   {
     "id": "4e7623e7-508f-4d15-9c4c-b06aa6501023",
-    "title": ".",
-    "steps": [],
+    "title": "AI DESTEK ENTEGRASYONU",
+    "steps": [
+      "1. Geçmen ay kapatılan destek taleplerinin filtrelenmesi [TAMAMLANDI]",
+      "2. NLP modelinin Python ile eğitilmesi",
+      "3. Modelin API olarak Java projesine entegre edilmesi"
+    ],
     "assignedEmployees": [
-      "mehmet"
+      "mehmet",
+      "umut",
+      "berk"
     ],
-    "deadline": "2026-05-23",
+    "deadline": "2026-04-28",
     "managerName": "Ahmet Yıldız",
-    "description": "açıklama",
+    "description": "Gelen binlerce müşteri destek biletinin aciliyetine ve konusuna göre otomatik olarak kategorize edilmesi için makine öğrenmesi (NLP) algoritmasının entegre edilmesi. Yazılım ekibi, şirketin eski verilerini kullanarak bir metin sınıflandırma modeli eğitecek ve sistemi mevcut Ticket API\u0027sine entegre ederek canlıya alacaktır.",
     "starred": false,
-    "attachedFiles": [
-      "C:\\Users\\Lenovo\\Pictures\\Screenshots\\Ekran görüntüsü 2026-05-20 163352.png"
-    ],
+    "attachedFiles": [],
     "createdAt": "2026-05-20T17:25:54.628554300",
     "completedEmployees": [],
     "seenBy": [
@@ -402,25 +407,22 @@
   },
   {
     "id": "5301f163-c65a-40a0-8832-78d9a257af05",
-    "title": "..",
+    "title": "SONARQUBE KOD İNCELEMESİ",
     "steps": [
-      "1. dd"
+      "1. SonarQube taramasının CI/CD pipeline\u0027ına eklenmesi [TAMAMLANDI]",
+      "2. Kritik (Critical) hataların düzeltilmesi",
+      "[DEPENDENT] • Code Review toplantısının yapılması"
     ],
     "assignedEmployees": [
-      "mehmet",
-      "elif",
       "kerem",
       "buse",
-      "berk",
-      "umut"
+      "berk"
     ],
-    "deadline": "2026-05-26",
+    "deadline": "2026-06-26",
     "managerName": "Ahmet Yıldız",
-    "description": "jdkd",
+    "description": "Yazılım ekibinin son dönemde canlıya aldığı spagetti kodların SonarQube aracı ile detaylı statik analizinin yapılması. Tespit edilen teknik borç (technical debt), güvenlik açıkları ve duplicated code (tekrarlanan kod) bloklarının temizlenmesi işlemi.",
     "starred": false,
-    "attachedFiles": [
-      "C:\\Users\\Lenovo\\Pictures\\Screenshots\\Ekran görüntüsü 2026-05-20 151118.png"
-    ],
+    "attachedFiles": [],
     "createdAt": "2026-05-20T17:29:54.065215300",
     "completedEmployees": [],
     "seenBy": [
@@ -430,22 +432,19 @@
   },
   {
     "id": "fd196b97-a618-4271-a85b-7b94cb2854b7",
-    "title": "update",
+    "title": "MAAŞ VE YAN HAK DÜZENLEMESİ",
     "steps": [
-      "1. ıdcsjdjk",
-      "2. oeode"
+      "1. Sektörel maaş araştırmalarının yapılması [TAMAMLANDI]",
+      "2. Yeni yol/yemek bedellerinin hesaplanması",
+      "[DEPENDENT] • Yönetim onayına sunulacak final tablonun oluşturulması"
     ],
     "assignedEmployees": [
-      "mehmet",
-      "elif",
-      "kerem",
-      "buse",
-      "berk",
-      "umut"
+      "ayse",
+      "burak"
     ],
-    "deadline": "2027-05-15",
+    "deadline": "2026-05-05",
     "managerName": "Ahmet Yıldız",
-    "description": "açıklama",
+    "description": "Yeni dönemde personellere verilecek maaş zam oranlarının ve yan hak (yemek, yol, prim) güncellemelerinin ortaklaşa planlanması. İnsan Kaynakları departmanı (Burak) sektörel piyasa analizini ve personel taleplerini rapora dökecek, Muhasebe departmanı (Ayşe) ise şirketin finansal bütçe hesaplamalarını ve vergi dilimi kesintilerini yaparak yönetim kurulu onayına sunacaktır.",
     "starred": false,
     "attachedFiles": [],
     "createdAt": "2026-05-20T17:36:06.074128600",
@@ -457,16 +456,18 @@
   },
   {
     "id": "191c517b-b6c4-4ea1-b524-a37268b90d77",
-    "title": "kapanmadeneme",
+    "title": "PERSONEL ORYANTASYONU",
     "steps": [
-      "1. test adım"
+      "1. Oryantasyon PDF dokümanının güncellenmesi [TAMAMLANDI]",
+      "2. Yeni çalışanlar için \u0027Hoş geldin\u0027 paketlerinin hazırlanması",
+      "[DEPENDENT] • Departman yöneticileriyle tanışma toplantılarının ayarlanması"
     ],
     "assignedEmployees": [
       "burak"
     ],
-    "deadline": "2026-05-22",
+    "deadline": "2026-04-22",
     "managerName": "Ahmet Yıldız",
-    "description": "deneme kapanma test",
+    "description": "Şirkete yeni katılan personellerin uyum sürecini (onboarding) hızlandırmak için oryantasyon sunumlarının güncellenmesi, vizyon/misyon değerlerinin aktarılması ve ofis içi tanışma toplantılarının koordine edilmesi.",
     "starred": false,
     "attachedFiles": [],
     "createdAt": "2026-05-21T15:59:46.583591500",
@@ -475,20 +476,18 @@
   },
   {
     "id": "352612f0-2967-4bf7-9bb8-3b47c3753893",
-    "title": "kahve",
+    "title": "MİKROSERVİS TOPLANTISI",
     "steps": [
-      "1. kahve içeye başla [TAMAMLANDI]",
-      "[DEPENDENT] • süt at [TAMAMLANDI]",
-      "[DEPENDENT] • şeker at",
-      "2. tuz at",
-      "[DEPENDENT] • atma"
+      "1. Domain Driven Design analiz raporunun incelenmesi [TAMAMLANDI]",
+      "[DEPENDENT] • Servis sınırlarının (Bounded Context) tartışılması",
+      "2. Docker ve Kubernetes altyapı şemasının taslağının çizilmesi"
     ],
     "assignedEmployees": [
       "elif"
     ],
-    "deadline": "2026-05-31",
+    "deadline": "2026-06-01",
     "managerName": "Ahmet Yıldız",
-    "description": "kahve iç",
+    "description": "Mevcut monolitik e-ticaret altyapımızın mikroservislere parçalanması sürecinde yazılım ekibiyle mimari planlama yapılması.",
     "starred": false,
     "attachedFiles": [],
     "createdAt": "2026-05-21T16:28:43.303628300",
@@ -496,5 +495,46 @@
     "seenBy": [
       "elif"
     ]
+  },
+  {
+    "id": "3c42c725-4512-4a73-a9a8-8619e877e1e1",
+    "title": "DONANIM BAKIMI",
+    "steps": [
+      "1. Karışan ağ kablolarının renk kodlamasıyla etiketlenmesi",
+      "2. Ana omurga (Core Switch) konfigürasyonunun yedeklenmesi",
+      "[DEPENDENT] • Kullanılmayan portların güvenlik için kapatılması"
+    ],
+    "assignedEmployees": [
+      "mehmet",
+      "elif"
+    ],
+    "deadline": "2026-05-28",
+    "managerName": "Ahmet Yıldız",
+    "description": "Şirket merkezindeki sistem odasında fiziksel ağ temizliği, kablo düzenlemesi ve aktif cihazların toz bakımlarının yapılması.",
+    "starred": false,
+    "attachedFiles": [],
+    "createdAt": "2026-05-25T18:08:44.961814400",
+    "completedEmployees": [],
+    "seenBy": [
+      "elif"
+    ]
+  },
+  {
+    "id": "7b71a5a0-0028-49db-8bdf-ba26087a0e8b",
+    "title": "Sigorta ödemeleri kontrolü",
+    "steps": [
+      "1. her departman için sigorta ödemelerinin aylık takip taslağının yapılması"
+    ],
+    "assignedEmployees": [
+      "burak"
+    ],
+    "deadline": "2026-06-03",
+    "managerName": "Ahmet Yıldız",
+    "description": "Şirket çalışanlarının sigorta ödemelerinin detaylı bir taslağının hazırlanması ve rapor edilmesi",
+    "starred": false,
+    "attachedFiles": [],
+    "createdAt": "2026-05-30T22:01:44.461195200",
+    "completedEmployees": [],
+    "seenBy": []
   }
 ]

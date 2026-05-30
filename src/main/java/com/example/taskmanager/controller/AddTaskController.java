@@ -45,7 +45,6 @@ public class AddTaskController {
             filterEmployeeTree(newValue);
         });
 
-        //seçilen adıma alt adım eklemek için
         stepsListView.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal != null) {
                 stepInputField.setPromptText("Seçilen adıma alt adım ekle...");
@@ -54,7 +53,6 @@ public class AddTaskController {
             }
         });
 
-        //boşluğa tıklanınca seçimi kaldır
         stepsListView.setOnMouseClicked(e -> {
             if (e.getTarget() instanceof ListView) {
                 stepsListView.getSelectionModel().clearSelection();
@@ -79,7 +77,7 @@ public class AddTaskController {
                     String item = getItem();
                     if (item != null) {
                         stepsList.remove(item);
-                        stepsListView.getSelectionModel().clearSelection(); //silindikten sonra seçimi bırak
+                        stepsListView.getSelectionModel().clearSelection();
                         reorderSteps();
                     }
                 });
@@ -91,14 +89,13 @@ public class AddTaskController {
                 if (empty || item == null) {
                     setGraphic(null);
                 } else {
-                    //alt adımlar için girintili gösterim
                     if (item.startsWith("[DEPENDENT]")) {
                         String clean = item.replace("[DEPENDENT]", "").trim();
                         stepText.setText(clean);
                         container.setStyle("-fx-padding: 0 0 0 25;");
                     } else {
                         stepText.setText(item);
-                        container.setStyle("-fx-padding: 0;"); //ana adımsa girinti yok
+                        container.setStyle("-fx-padding: 0;");
                     }
                     setGraphic(container);
                 }
@@ -106,16 +103,19 @@ public class AddTaskController {
         });
     }
 
-    //departmana göre çalışanları ayırıp listeler
     private void setupEmployeeTree() {
         CheckBoxTreeItem<String> rootItem = new CheckBoxTreeItem<>("Şirket Kadrosu");
         rootItem.setExpanded(true);
 
-        /** HASH MAP - çalışanları departmanlara göre gruplayıp ağaç görünümüne aktarmak için */
+        User currentUser = userService.getCurrentUser().orElse(null);
+        boolean isSuperAdmin = currentUser != null && "Yönetim".equals(currentUser.getDepartment());
+
         Map<String, List<User>> departmentMap = new HashMap<>();
 
-        //departman anahtarları eşsiz olarak açılır ve çalışan listeleri değer olarak atanır
         for (User user : userService.getAllEmployees()) {
+            if (!isSuperAdmin && currentUser != null && !user.getDepartment().equals(currentUser.getDepartment())) {
+                continue;
+            }
             departmentMap.computeIfAbsent(user.getDepartment(), k -> new ArrayList<>()).add(user);
         }
 
@@ -144,7 +144,13 @@ public class AddTaskController {
         CheckBoxTreeItem<String> filteredRoot = new CheckBoxTreeItem<>("Arama Sonuçları");
         filteredRoot.setExpanded(true);
 
+        User currentUser = userService.getCurrentUser().orElse(null);
+        boolean isSuperAdmin = currentUser != null && "Yönetim".equals(currentUser.getDepartment());
+
         for (User user : userService.getAllEmployees()) {
+            if (!isSuperAdmin && currentUser != null && !user.getDepartment().equals(currentUser.getDepartment())) {
+                continue;
+            }
             if (user.getFullName().toLowerCase().contains(filter.toLowerCase())) {
                 CheckBoxTreeItem<String> item = new CheckBoxTreeItem<>(user.getFullName() + " (@" + user.getUsername() + ")");
                 filteredRoot.getChildren().add(item);
@@ -159,12 +165,10 @@ public class AddTaskController {
         if (!stepText.isEmpty()) {
             int selectedIdx = stepsListView.getSelectionModel().getSelectedIndex();
 
-            //eğer bir adım seçiliyse, onun altına "Alt Adım" olarak ekle
             if (selectedIdx >= 0) {
                 stepsList.add(selectedIdx + 1, "[DEPENDENT] " + stepText);
-                stepsListView.getSelectionModel().clearSelection(); //ekledikten sonra seçimi bırak
+                stepsListView.getSelectionModel().clearSelection();
             } else {
-                //seçili değilse normal ana adım olarak sona ekle
                 stepsList.add(stepText);
             }
 
@@ -173,7 +177,6 @@ public class AddTaskController {
         }
     }
 
-    //başında [DEPENDENT] olup olmamasına göre adımları sıralar
     private void reorderSteps() {
         List<String> currentTexts = new ArrayList<>();
         List<Boolean> isDependentList = new ArrayList<>();
@@ -194,17 +197,14 @@ public class AddTaskController {
         int mainStepCounter = 1;
         for (int i = 0; i < currentTexts.size(); i++) {
             if (isDependentList.get(i)) {
-
                 stepsList.add("[DEPENDENT] • " + currentTexts.get(i));
             } else {
-
                 stepsList.add(mainStepCounter + ". " + currentTexts.get(i));
                 mainStepCounter++;
             }
         }
     }
 
-    //kullanıcının kendi bilgisayarından dosya seçmesini sağlar
     @FXML
     private void dosyaSec() {
         FileChooser fileChooser = new FileChooser();
@@ -262,7 +262,6 @@ public class AddTaskController {
         }
     }
 
-    //boş alan kontrolü yaptıktan sonra bir task oluşturarak pencereyi kapatır
     @FXML
     private void handleSave() {
         if (titleField.getText().isEmpty() || deadlinePicker.getValue() == null) {
@@ -350,7 +349,6 @@ public class AddTaskController {
         alert.showAndWait();
     }
 
-    //kullanıcının profiline tıklayarak görev ataması yaparken o kullanıcı seçili gelir
     public void initSelectedUser(String username) {
         if (username == null || username.isEmpty() || employeeTreeView.getRoot() == null) {
             return;
@@ -380,7 +378,6 @@ public class AddTaskController {
         }
     }
 
-    //editlemek için görev ekle ekranı, girilmiş bilgilerle birlikte gelir
     public void loadTaskForEdit(TaskNode task) {
         this.isEditing = true;
         this.editingTaskId = task.getId();

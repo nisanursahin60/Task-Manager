@@ -20,6 +20,7 @@ import java.time.LocalDateTime;
 import java.util.LinkedList;
 import java.util.PriorityQueue;
 import java.util.List;
+import java.util.ArrayList;
 
 public class ManagerPageController {
 
@@ -164,7 +165,16 @@ public class ManagerPageController {
         kart.getChildren().addAll(avatar, isimLabel, bilgiLabel);
 
         kart.setOnMouseClicked(event -> {
-            gorevEklePaneliAcParametreli(emp.getUsername());
+            boolean isSuperAdmin = currentUser != null && "Yönetim".equals(currentUser.getDepartment());
+            if (isSuperAdmin || (currentUser != null && currentUser.getDepartment().equals(emp.getDepartment()))) {
+                gorevEklePaneliAcParametreli(emp.getUsername());
+            } else {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("Yetki Sınırı");
+                alert.setHeaderText(null);
+                alert.setContentText("Sadece kendi departmanınızdaki çalışanlara görev atayabilirsiniz.");
+                alert.showAndWait();
+            }
         });
 
         calisanKartAlani.getChildren().add(kart);
@@ -187,17 +197,40 @@ public class ManagerPageController {
             gorevSutunAlani.getChildren().add(sutun);
         }
 
-        /** PRIORITY QUEUE - görev kuyruğu kopyalanır, en yakın görevden başlayarak dizmek için kullanılır */
         PriorityQueue<TaskNode> tasks = new PriorityQueue<>(TaskService.getPriorityQueue());
         int sayac = 0;
+
+        boolean isSuperAdmin = currentUser != null && "Yönetim".equals(currentUser.getDepartment());
+        String currentDept = currentUser != null ? currentUser.getDepartment() : "";
+
         while (!tasks.isEmpty()) {
             TaskNode task = tasks.poll();
-            sutunlar[sayac % 3].getChildren().add(kartTasarimiOlustur(task));
-            sayac++;
+            boolean showTask = isSuperAdmin;
+
+            if (!showTask && currentUser != null) {
+                if (task.getManagerName() != null && task.getManagerName().equals(currentUser.getFullName())) {
+                    showTask = true;
+                } else if (task.getAssignedEmployees() != null) {
+                    for (String username : task.getAssignedEmployees()) {
+                        User emp = userService.getAllEmployees().stream()
+                                .filter(u -> u.getUsername().equals(username))
+                                .findFirst()
+                                .orElse(null);
+                        if (emp != null && currentDept.equals(emp.getDepartment())) {
+                            showTask = true;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (showTask) {
+                sutunlar[sayac % 3].getChildren().add(kartTasarimiOlustur(task));
+                sayac++;
+            }
         }
     }
 
-    //görevleri ve durumlarını göstermek için kart tasarımı
     private VBox kartTasarimiOlustur(TaskNode gorev) {
         VBox kart = new VBox();
         kart.getStyleClass().add("task-card");
@@ -215,10 +248,17 @@ public class ManagerPageController {
         baslikLabel.getStyleClass().add("task-card-title");
         baslikLabel.setWrapText(false);
 
+        boolean isNewTask = false;
+        if (gorev.getCreatedAt() != null) {
+            isNewTask = gorev.getCreatedAt().isAfter(LocalDateTime.now().minusHours(24));
+        }
+
+        double maksimumGenislik = isNewTask ? 110.0 : 180.0;
+        baslikLabel.setMaxWidth(maksimumGenislik);
+
         Text textNode = new Text(baslikMetni);
         textNode.setFont(Font.font("System", FontWeight.BOLD, 15));
         double textGenisligi = textNode.getLayoutBounds().getWidth();
-        double maksimumGenislik = 180.0;
 
         if (textGenisligi > maksimumGenislik) {
             double yeniFontBoyutu = 15.0 * (maksimumGenislik / textGenisligi);
@@ -250,6 +290,7 @@ public class ManagerPageController {
         }
 
         Label statusBadge = new Label("👥 " + teslimEdenSayisi + "/" + toplamKisi + " teslim etti");
+        statusBadge.setMinSize(Label.USE_PREF_SIZE, Label.USE_PREF_SIZE);
         statusBadge.setStyle(
                 "-fx-background-color: " + badgeRenkBg + ";" +
                         "-fx-text-fill: " + badgeRenkText + ";" +
@@ -328,13 +369,9 @@ public class ManagerPageController {
             }
         });
 
-        boolean isNewTask = false;
-        if (gorev.getCreatedAt() != null) {
-            isNewTask = gorev.getCreatedAt().isAfter(LocalDateTime.now().minusHours(24));
-        }
-
         if (isNewTask) {
             Label kalemBtn = new Label("🖋 Düzenle");
+            kalemBtn.setMinSize(Label.USE_PREF_SIZE, Label.USE_PREF_SIZE);
             kalemBtn.setStyle("-fx-text-fill: #475569; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 11px; -fx-background-color: #f1f5f9; -fx-padding: 4 8; -fx-background-radius: 6;");
 
             kalemBtn.setOnMouseEntered(e -> kalemBtn.setStyle("-fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 11px; -fx-background-color: #475569; -fx-padding: 4 8; -fx-background-radius: 6;"));
@@ -367,7 +404,10 @@ public class ManagerPageController {
         body.setVisible(false);
         body.setManaged(false);
 
-        VBox adimlar = new VBox(8);
+        FlowPane adimlar = new FlowPane();
+        adimlar.setHgap(12);
+        adimlar.setVgap(8);
+
         for (String stepRaw : gorev.getSteps()) {
             String[] parts = stepRaw.split("\\|");
             String adimMetni = parts[0].trim();
@@ -381,6 +421,7 @@ public class ManagerPageController {
             CheckBox cb = new CheckBox(temizMetin);
             cb.getStyleClass().add("task-check");
             cb.setDisable(true);
+            cb.setWrapText(true);
 
             if (isDep) {
                 adimSatiri.setStyle("-fx-padding: 0 0 0 15;");
@@ -388,8 +429,7 @@ public class ManagerPageController {
                 Label kilit = new Label("🔒");
                 kilit.setStyle("-fx-opacity: 0.5;");
 
-                adimSatiri.getChildren().addAll(altOk, cb, new Region(), kilit);
-                HBox.setHgrow(adimSatiri.getChildren().get(2), Priority.ALWAYS);
+                adimSatiri.getChildren().addAll(altOk, cb, kilit);
             } else {
                 adimSatiri.getChildren().add(cb);
             }
@@ -423,7 +463,7 @@ public class ManagerPageController {
             stage.setScene(new Scene(root));
             stage.show();
 
-            stage.setOnHidden(e -> atananGorevleriGoster()); //kapanınca listeyi yenile
+            stage.setOnHidden(e -> atananGorevleriGoster());
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -463,7 +503,6 @@ public class ManagerPageController {
             stage.setTitle("Yeni Görev Ekle");
             stage.setScene(new Scene(root));
 
-            // görev ekleyip pencereyi kapatınca ekran anında yenilenir
             stage.setOnHidden(e -> atananGorevleriGoster());
 
             stage.show();
@@ -490,18 +529,38 @@ public class ManagerPageController {
         HBox.setHgrow(anaSutun, Priority.ALWAYS);
         gorevSutunAlani.getChildren().add(anaSutun);
 
-        List<TaskService.TaskMessage> mesajlar = TaskService.getMessages();
-        if (mesajlar.isEmpty()) {
+        List<TaskService.TaskMessage> tumMesajlar = TaskService.getMessages();
+        List<TaskService.TaskMessage> gosterilecekMesajlar = new ArrayList<>();
+
+        boolean isSuperAdmin = currentUser != null && "Yönetim".equals(currentUser.getDepartment());
+        String currentDept = currentUser != null ? currentUser.getDepartment() : "";
+
+        for (TaskService.TaskMessage msg : tumMesajlar) {
+            boolean goster = isSuperAdmin;
+            if (!goster && currentUser != null) {
+                User gonderen = userService.getAllEmployees().stream()
+                        .filter(u -> u.getUsername().equalsIgnoreCase(msg.sender.trim()) || u.getFullName().equalsIgnoreCase(msg.sender.trim()))
+                        .findFirst()
+                        .orElse(null);
+                if (gonderen != null && currentDept.equals(gonderen.getDepartment())) {
+                    goster = true;
+                }
+            }
+            if (goster) {
+                gosterilecekMesajlar.add(msg);
+            }
+        }
+
+        if (gosterilecekMesajlar.isEmpty()) {
             anaSutun.getChildren().add(new Label("Henüz bir soru sorulmamış."));
             return;
         }
 
-        for (TaskService.TaskMessage msg : mesajlar) {
+        for (TaskService.TaskMessage msg : gosterilecekMesajlar) {
             anaSutun.getChildren().add(soruKutusuOlustur(msg));
         }
     }
 
-    //sorulan soruyu gösterecek kutunun tasarımı
     private VBox soruKutusuOlustur(TaskService.TaskMessage msg) {
         VBox kutu = new VBox(10);
         kutu.getStyleClass().add("task-card");
