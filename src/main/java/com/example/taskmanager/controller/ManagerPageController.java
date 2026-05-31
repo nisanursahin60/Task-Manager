@@ -197,6 +197,7 @@ public class ManagerPageController {
             gorevSutunAlani.getChildren().add(sutun);
         }
 
+       // PRIORITY QUEUE - görev kuyruğu kopyalanır, en yakın görevden başlayarak dizmek için kullanılır //
         PriorityQueue<TaskNode> tasks = new PriorityQueue<>(TaskService.getPriorityQueue());
         int sayac = 0;
 
@@ -230,7 +231,7 @@ public class ManagerPageController {
             }
         }
     }
-
+    //görevleri ve durumlarını göstermek için kart tasarımı
     private VBox kartTasarimiOlustur(TaskNode gorev) {
         VBox kart = new VBox();
         kart.getStyleClass().add("task-card");
@@ -463,7 +464,7 @@ public class ManagerPageController {
             stage.setScene(new Scene(root));
             stage.show();
 
-            stage.setOnHidden(e -> atananGorevleriGoster());
+            stage.setOnHidden(e -> atananGorevleriGoster());//kapanınca listeyi yenile
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -502,7 +503,7 @@ public class ManagerPageController {
             Stage stage = new Stage();
             stage.setTitle("Yeni Görev Ekle");
             stage.setScene(new Scene(root));
-
+            // görev ekleyip pencereyi kapatınca ekran anında yenilenir
             stage.setOnHidden(e -> atananGorevleriGoster());
 
             stage.show();
@@ -510,7 +511,7 @@ public class ManagerPageController {
             e.printStackTrace();
         }
     }
-
+    //sorulan soruyu gösterecek kutunun tasarımı
     @FXML
     private void sorulanSorulariGoster() {
         gorunumDegistir(true, "Çalışanlardan gelen soruları ve geri bildirimleri yönetebilirsin.");

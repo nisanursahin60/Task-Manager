@@ -112,11 +112,8 @@ public class CalendarPageController {
 
                             Label checkIcon = new Label();
 
-                            // SİHİRLİ DOKUNUŞ: Label yerine Text kullanarak taşmayı kesinlikle durduruyoruz
                             Text taskLabel = new Text(formatSentenceCase(task.getTitle()));
-                            taskLabel.setWrappingWidth(85); // 85 piksel genişliğe ulaştığı an kelime aşağı kayar
-
-                            // --- GÜNCELLENEN RENK VE KUTUCUK MANTIĞI ---
+                            taskLabel.setWrappingWidth(85);
                             if (isDone) {
                                 // Tamamlananlar: Kutusu gri, yazı gri ve üzeri çizgili
                                 checkIcon.setText("■");
